@@ -1,0 +1,121 @@
+{
+  "name": "appointment",
+  "version": "1.0.0",
+  "target": "fhir-r4b",
+  "value_maps": {
+    "appointment_status": {
+      "cancelled": "cancelled",
+      "_default": "booked"
+    }
+  },
+  "root": {
+    "resourceType": "Appointment",
+    "id": {
+      "$get": "$.id"
+    },
+    "status": {
+      "$map": "$.status",
+      "table": "appointment_status"
+    },
+    "serviceType": [
+      {
+        "text": {
+          "$get": "$.session_name",
+          "omit_if_null": true,
+          "omit_if_empty": true
+        }
+      },
+      {
+        "text": {
+          "$get": "$.slot_type_description",
+          "omit_if_null": true,
+          "omit_if_empty": true
+        }
+      }
+    ],
+    "start": {
+      "$fn": "local_instant",
+      "args": {
+        "date": {
+          "$get": "$.date"
+        },
+        "time": {
+          "$get": "$.start_time"
+        }
+      },
+      "omit_if_null": true
+    },
+    "end": {
+      "$cond": {
+        "if": {
+          "non_empty": "$.duration"
+        },
+        "then": {
+          "$fn": "local_instant_plus_mins",
+          "args": {
+            "date": {
+              "$get": "$.date"
+            },
+            "time": {
+              "$get": "$.start_time"
+            },
+            "duration": {
+              "$get": "$.duration"
+            }
+          },
+          "omit_if_null": true
+        }
+      }
+    },
+    "slot": {
+      "$concat": [
+        {
+          "$cond": {
+            "if": {
+              "non_empty": "$.slot_id"
+            },
+            "then": {
+              "reference": {
+                "$template": "Slot/{$.slot_id}"
+              }
+            }
+          }
+        },
+        {
+          "$cond": {
+            "if": {
+              "non_empty": "$.session_db_id"
+            },
+            "then": {
+              "reference": {
+                "$template": "Schedule/{$.session_db_id}"
+              }
+            }
+          }
+        }
+      ],
+      "omit_if_empty": true
+    },
+    "comment": {
+      "$get": "$.reason",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "participant": {
+      "$each": "$.participants",
+      "as": "p",
+      "template": {
+        "actor": {
+          "reference": {
+            "$get": "$p.reference"
+          },
+          "display": {
+            "$get": "$p.display",
+            "omit_if_null": true
+          }
+        },
+        "status": "accepted"
+      }
+    }
+  }
+}

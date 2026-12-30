@@ -1,0 +1,184 @@
+{
+  "name": "patient",
+  "version": "1.0.0",
+  "target": "fhir-r4b",
+  "value_maps": {
+    "sex": {
+      "m": "male",
+      "f": "female",
+      "i": "other",
+      "u": "unknown",
+      "n": "unknown",
+      "male": "male",
+      "female": "female",
+      "other": "other",
+      "unknown": "unknown"
+    }
+  },
+  "root": {
+    "resourceType": "Patient",
+    "id": {
+      "$get": "$.id"
+    },
+    "identifier": {
+      "$cond": {
+        "if": {
+          "non_empty": "$.nhs_number"
+        },
+        "then": [
+          {
+            "system": "https://fhir.nhs.uk/Id/nhs-number",
+            "value": {
+              "$get": "$.nhs_number"
+            }
+          }
+        ]
+      }
+    },
+    "active": true,
+    "name": [
+      {
+        "use": "official",
+        "text": {
+          "$template": "{$.first_names} {$.family_name}"
+        },
+        "family": {
+          "$get": "$.family_name",
+          "omit_if_null": true
+        },
+        "given": {
+          "$concat": [
+            {
+              "$get": "$.first_names",
+              "omit_if_null": true
+            },
+            {
+              "$get": "$.calling_name",
+              "omit_if_null": true
+            }
+          ],
+          "omit_if_empty": true
+        },
+        "prefix": {
+          "$concat": [
+            {
+              "$get": "$.title",
+              "omit_if_null": true
+            }
+          ],
+          "omit_if_empty": true
+        }
+      }
+    ],
+    "telecom": {
+      "$concat": [
+        {
+          "$cond": {
+            "if": {
+              "present": "$.home_telephone"
+            },
+            "then": {
+              "system": "phone",
+              "value": {
+                "$get": "$.home_telephone"
+              },
+              "use": "home"
+            }
+          }
+        },
+        {
+          "$cond": {
+            "if": {
+              "present": "$.mobile"
+            },
+            "then": {
+              "system": "phone",
+              "value": {
+                "$get": "$.mobile"
+              },
+              "use": "mobile"
+            }
+          }
+        },
+        {
+          "$cond": {
+            "if": {
+              "present": "$.email"
+            },
+            "then": {
+              "system": "email",
+              "value": {
+                "$get": "$.email"
+              },
+              "use": "home"
+            }
+          }
+        }
+      ],
+      "omit_if_empty": true
+    },
+    "gender": {
+      "$map": "$.gender",
+      "table": "sex",
+      "lowercase": true,
+      "omit_if_unmapped": true
+    },
+    "birthDate": {
+      "$cond": {
+        "if": {
+          "non_empty": "$.dob"
+        },
+        "then": {
+          "$fn": "parse_date",
+          "args": {
+            "value": {
+              "$get": "$.dob"
+            }
+          },
+          "omit_if_null": true
+        }
+      }
+    },
+    "address": {
+      "$cond": {
+        "if": {
+          "truthy": "$.has_address"
+        },
+        "then": [
+          {
+            "use": "work",
+            "type": "physical",
+            "line": {
+              "$get": "$.address_lines",
+              "omit_if_empty": true
+            },
+            "city": {
+              "$get": "$.city",
+              "omit_if_null": true,
+              "omit_if_empty": true
+            },
+            "postalCode": {
+              "$get": "$.post_code",
+              "omit_if_null": true
+            }
+          }
+        ]
+      }
+    },
+    "generalPractitioner": {
+      "$cond": {
+        "if": {
+          "truthy": "$.has_registered_gp_tag"
+        },
+        "then": [
+          {
+            "reference": {
+              "$get": "$.registered_gp_id",
+              "omit_if_null": true
+            }
+          }
+        ]
+      }
+    }
+  }
+}

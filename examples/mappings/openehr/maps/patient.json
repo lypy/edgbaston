@@ -1,0 +1,127 @@
+{
+  "name": "patient",
+  "version": "1.0.0",
+  "target": "openehr-rm-1.1.0",
+  "value_maps": {
+    "gender": {
+      "male": "male",
+      "m": "male",
+      "female": "female",
+      "f": "female",
+      "other": "other",
+      "o": "other",
+      "i": "other",
+      "unknown": "unknown",
+      "u": "unknown",
+      "n": "unknown"
+    }
+  },
+  "root": {
+    "patient/patient_id": {
+      "$get": "$.id",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "patient/nhs_number": {
+      "$get": "$.nhs_number",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "patient/date_of_birth": {
+      "$fn": "parse_date",
+      "args": {
+        "value": {
+          "$get": "$.dob"
+        }
+      },
+      "omit_if_null": true
+    },
+    "patient/gender": {
+      "$map": "$.gender",
+      "table": "gender",
+      "lowercase": true,
+      "omit_if_unmapped": true
+    },
+    "patient/family_name": {
+      "$get": "$.family_name",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "patient/first_names": {
+      "$get": "$.first_names",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "patient/calling_name": {
+      "$get": "$.calling_name",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "patient/title": {
+      "$get": "$.title",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "patient/full_name": {
+      "$join": [
+        "$.title",
+        "$.first_names",
+        "$.family_name"
+      ],
+      "sep": " ",
+      "omit_if_empty": true
+    },
+    "patient/home_telephone": {
+      "$get": "$.home_telephone",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "patient/mobile_telephone": {
+      "$get": "$.mobile",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "patient/email": {
+      "$get": "$.email",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "patient/post_code": {
+      "$get": "$.post_code",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "patient/city": {
+      "$get": "$.city",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "patient/has_address": {
+      "$get": "$.has_address"
+    },
+    "patient/registered_gp_id": {
+      "$get": "$.registered_gp_id",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "patient/has_registered_gp_tag": {
+      "$get": "$.has_registered_gp_tag"
+    },
+    "patient/address_lines": {
+      "$each": "$.address_lines",
+      "as": "item",
+      "omit_if_empty": true,
+      "filter_non_empty": true,
+      "template": {
+        "$obj": {
+          "line": {
+            "$get": "$item",
+            "omit_if_null": true,
+            "omit_if_empty": true
+          }
+        },
+        "omit_if_empty": true
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "name": "slot",
+  "version": "1.0.0",
+  "target": "fhir-r4b",
+  "value_maps": {
+    "slot_status": {
+      "Slot Available": "free",
+      "Booked": "busy",
+      "_default": "busy-unavailable"
+    }
+  },
+  "root": {
+    "resourceType": "Slot",
+    "id": {
+      "$get": "$.dbid"
+    },
+    "text": {
+      "status": "additional",
+      "div": {
+        "$fn": "xhtml_div",
+        "args": {
+          "text": {
+            "$get": "$.notes",
+            "default": ""
+          }
+        }
+      }
+    },
+    "schedule": {
+      "reference": {
+        "$get": "$.type_description"
+      }
+    },
+    "status": {
+      "$map": "$.status",
+      "table": "slot_status"
+    },
+    "start": {
+      "$fn": "slot_start",
+      "args": {
+        "time": {
+          "$get": "$.start_time"
+        }
+      },
+      "omit_if_null": true
+    },
+    "end": {
+      "$fn": "slot_end",
+      "args": {
+        "time": {
+          "$get": "$.start_time"
+        },
+        "length": {
+          "$get": "$.slot_length"
+        }
+      },
+      "omit_if_null": true
+    },
+    "comment": {
+      "$get": "$.reason",
+      "default": ""
+    }
+  }
+}

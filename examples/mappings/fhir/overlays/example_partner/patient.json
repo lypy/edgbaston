@@ -1,0 +1,22 @@
+{
+  "name": "patient",
+  "value_maps": {
+    "sex": {
+      "x": "other",
+      "i": "other",
+      "u": "unknown",
+      "n": "unknown"
+    }
+  },
+  "root": {
+    "meta": {
+      "tag": [
+        {
+          "system": "https://example.org/fhir/partner-id",
+          "code": "example_partner",
+          "display": "Example Partner Overlay"
+        }
+      ]
+    }
+  }
+}

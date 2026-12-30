@@ -1,0 +1,128 @@
+{
+  "name": "schedule",
+  "version": "1.0.0",
+  "target": "openehr-rm-1.1.0",
+  "value_maps": {},
+  "root": {
+    "schedule/schedule_id": {
+      "$get": "$.dbid",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "schedule/name": {
+      "$get": "$.name",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "schedule/date": {
+      "$fn": "parse_date",
+      "args": {
+        "value": {
+          "$get": "$.date"
+        }
+      },
+      "omit_if_null": true
+    },
+    "schedule/start_time": {
+      "$fn": "utc_datetime",
+      "args": {
+        "date": {
+          "$get": "$.date"
+        },
+        "time": {
+          "$get": "$.start_time"
+        }
+      },
+      "omit_if_null": true
+    },
+    "schedule/end_time": {
+      "$fn": "utc_datetime",
+      "args": {
+        "date": {
+          "$get": "$.date"
+        },
+        "time": {
+          "$get": "$.end_time"
+        }
+      },
+      "omit_if_null": true
+    },
+    "schedule/site_id": {
+      "$get": "$.site_id",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "schedule/slot_length_minutes": {
+      "$get": "$.slot_length",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "schedule/holders": {
+      "$each": "$.holders",
+      "as": "item",
+      "omit_if_empty": true,
+      "filter_non_empty": true,
+      "template": {
+        "$obj": {
+          "id": {
+            "$get": "$item.id",
+            "omit_if_null": true,
+            "omit_if_empty": true
+          },
+          "display": {
+            "$get": "$item.display",
+            "omit_if_null": true,
+            "omit_if_empty": true
+          }
+        },
+        "omit_if_empty": true
+      }
+    },
+    "schedule/slot_types": {
+      "$each": "$.slot_types",
+      "as": "item",
+      "omit_if_empty": true,
+      "filter_non_empty": true,
+      "template": {
+        "$obj": {
+          "type_id": {
+            "$get": "$item.type_id",
+            "omit_if_null": true,
+            "omit_if_empty": true
+          },
+          "description": {
+            "$get": "$item.description",
+            "omit_if_null": true,
+            "omit_if_empty": true
+          },
+          "total": {
+            "$get": "$item.total",
+            "omit_if_null": true,
+            "omit_if_empty": true
+          },
+          "booked": {
+            "$get": "$item.booked",
+            "omit_if_null": true,
+            "omit_if_empty": true
+          },
+          "blocked": {
+            "$get": "$item.blocked",
+            "omit_if_null": true,
+            "omit_if_empty": true
+          },
+          "embargoed": {
+            "$get": "$item.embargoed",
+            "omit_if_null": true,
+            "omit_if_empty": true
+          },
+          "available": {
+            "$get": "$item.available",
+            "omit_if_null": true,
+            "omit_if_empty": true
+          }
+        },
+        "omit_if_empty": true
+      }
+    }
+  }
+}

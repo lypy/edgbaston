@@ -1,0 +1,21 @@
+{
+  "name": "healthcare_service",
+  "version": "1.0.0",
+  "target": "fhir-r4b",
+  "value_maps": {},
+  "root": {
+    "resourceType": "HealthcareService",
+    "id": {
+      "$get": "$.id"
+    },
+    "active": {
+      "$get": "$.bookable"
+    },
+    "name": {
+      "$get": "$.display"
+    },
+    "comment": {
+      "$get": "$.description"
+    }
+  }
+}

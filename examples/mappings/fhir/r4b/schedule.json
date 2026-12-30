@@ -1,0 +1,121 @@
+{
+  "name": "schedule",
+  "version": "1.0.0",
+  "target": "fhir-r4b",
+  "value_maps": {},
+  "root": {
+    "resourceType": "Schedule",
+    "id": {
+      "$get": "$.dbid"
+    },
+    "serviceCategory": {
+      "$each": "$.slot_types",
+      "as": "st",
+      "template": {
+        "coding": [
+          {
+            "code": {
+              "$get": "$st.type_id"
+            },
+            "display": "TypeID"
+          },
+          {
+            "code": {
+              "$get": "$st.description"
+            },
+            "display": "Description"
+          },
+          {
+            "code": {
+              "$get": "$st.total"
+            },
+            "display": "Total"
+          },
+          {
+            "code": {
+              "$get": "$st.booked"
+            },
+            "display": "Booked"
+          },
+          {
+            "code": {
+              "$get": "$st.blocked"
+            },
+            "display": "Blocked"
+          },
+          {
+            "code": {
+              "$get": "$st.embargoed"
+            },
+            "display": "Embargoed"
+          },
+          {
+            "code": {
+              "$get": "$st.available"
+            },
+            "display": "Available"
+          }
+        ]
+      },
+      "omit_if_empty": true
+    },
+    "actor": {
+      "$concat": [
+        {
+          "$each": "$.holders",
+          "as": "holder",
+          "template": {
+            "reference": {
+              "$template": "Practitioner/{$holder.id}"
+            },
+            "display": {
+              "$get": "$holder.display"
+            }
+          }
+        },
+        {
+          "reference": {
+            "$template": "Location/{$.site_id}"
+          }
+        },
+        {
+          "reference": {
+            "$template": "SlotLength/{$.slot_length}"
+          }
+        }
+      ]
+    },
+    "planningHorizon": {
+      "$obj": {
+        "start": {
+          "$fn": "utc_datetime",
+          "args": {
+            "date": {
+              "$get": "$.date"
+            },
+            "time": {
+              "$get": "$.start_time"
+            }
+          },
+          "omit_if_null": true
+        },
+        "end": {
+          "$fn": "utc_datetime",
+          "args": {
+            "date": {
+              "$get": "$.date"
+            },
+            "time": {
+              "$get": "$.end_time"
+            }
+          },
+          "omit_if_null": true
+        }
+      },
+      "omit_if_empty": true
+    },
+    "comment": {
+      "$get": "$.name"
+    }
+  }
+}

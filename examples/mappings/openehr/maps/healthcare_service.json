@@ -1,0 +1,26 @@
+{
+  "name": "healthcare_service",
+  "version": "1.0.0",
+  "target": "openehr-rm-1.1.0",
+  "value_maps": {},
+  "root": {
+    "healthcare_service/service_id": {
+      "$get": "$.id",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "healthcare_service/display": {
+      "$get": "$.display",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "healthcare_service/description": {
+      "$get": "$.description",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "healthcare_service/bookable": {
+      "$get": "$.bookable"
+    }
+  }
+}

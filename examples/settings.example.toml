@@ -1,0 +1,13 @@
+[listen]
+ip = "127.0.0.1"
+port = "8080"
+
+[stub]
+
+[mapping]
+DEMO = "stub"
+
+# Optional runtime mapping overrides (uncomment to test partner overlays):
+# [mapping_config]
+# fhir_overlay_dir = "examples/mappings/fhir/overlays/example_partner"
+# openehr_overlay_dir = "examples/mappings/openehr/overlays/example_partner"

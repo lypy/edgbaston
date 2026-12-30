@@ -1,0 +1,11 @@
+[package]
+name = "mapping-engine"
+version = "2.0.0"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+thiserror = { workspace = true }

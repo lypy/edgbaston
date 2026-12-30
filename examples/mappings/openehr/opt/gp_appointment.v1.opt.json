@@ -1,0 +1,129 @@
+{
+  "template_id": "edgbaston.gp_appointment.v1",
+  "adl_version": "1.4",
+  "rm_version": "1.1.0",
+  "archetype_id": "openEHR-EHR-COMPOSITION.encounter.v1",
+  "concept": "GP Appointment",
+  "language": "en",
+  "territory": "GB",
+  "category": {
+    "value": "event",
+    "code": "433"
+  },
+  "setting": {
+    "value": "primary medical care",
+    "code": "228"
+  },
+  "entries": [
+    {
+      "rm_type": "ADMIN_ENTRY",
+      "archetype_id": "openEHR-EHR-ADMIN_ENTRY.appointment.v1",
+      "node_id": "at0000",
+      "name": "Appointment",
+      "data_archetype_node_id": "at0001",
+      "data_name": "Tree",
+      "fields": [
+        {
+          "path": "appointment/appointment_id",
+          "node_id": "at0002",
+          "name": "Appointment ID",
+          "rm_type": "DV_IDENTIFIER",
+          "issuer": "LOCAL"
+        },
+        {
+          "path": "appointment/slot_id",
+          "node_id": "at0003",
+          "name": "Slot ID",
+          "rm_type": "DV_IDENTIFIER",
+          "issuer": "LOCAL"
+        },
+        {
+          "path": "appointment/session_db_id",
+          "node_id": "at0004",
+          "name": "Session DB ID",
+          "rm_type": "DV_IDENTIFIER",
+          "issuer": "LOCAL"
+        },
+        {
+          "path": "appointment/date",
+          "node_id": "at0005",
+          "name": "Appointment date",
+          "rm_type": "DV_DATE_TIME"
+        },
+        {
+          "path": "appointment/start_time",
+          "node_id": "at0006",
+          "name": "Start time",
+          "rm_type": "DV_DATE_TIME"
+        },
+        {
+          "path": "appointment/end_time",
+          "node_id": "at0007",
+          "name": "End time",
+          "rm_type": "DV_DATE_TIME"
+        },
+        {
+          "path": "appointment/duration_minutes",
+          "node_id": "at0008",
+          "name": "Duration minutes",
+          "rm_type": "DV_COUNT"
+        },
+        {
+          "path": "appointment/session_name",
+          "node_id": "at0009",
+          "name": "Session name",
+          "rm_type": "DV_TEXT"
+        },
+        {
+          "path": "appointment/reason",
+          "node_id": "at0010",
+          "name": "Reason",
+          "rm_type": "DV_TEXT"
+        },
+        {
+          "path": "appointment/status",
+          "node_id": "at0011",
+          "name": "Appointment status",
+          "rm_type": "DV_CODED_TEXT",
+          "terminology": "http://hl7.org/fhir/appointmentstatus",
+          "codes": {
+            "booked": "Booked",
+            "cancelled": "Cancelled",
+            "arrived": "Arrived",
+            "fulfilled": "Fulfilled",
+            "noshow": "No Show",
+            "pending": "Pending"
+          }
+        },
+        {
+          "path": "appointment/slot_type_description",
+          "node_id": "at0012",
+          "name": "Slot type description",
+          "rm_type": "DV_TEXT"
+        }
+      ],
+      "clusters": [
+        {
+          "path": "appointment/participants",
+          "node_id": "at0013",
+          "name": "Participants",
+          "archetype_node_id": "openEHR-EHR-CLUSTER.appointment_participant.v1",
+          "fields": [
+            {
+              "path": "reference",
+              "node_id": "at0014",
+              "name": "Participant reference",
+              "rm_type": "DV_TEXT"
+            },
+            {
+              "path": "display",
+              "node_id": "at0015",
+              "name": "Participant display name",
+              "rm_type": "DV_TEXT"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

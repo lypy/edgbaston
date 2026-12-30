@@ -1,0 +1,71 @@
+{
+  "name": "slot",
+  "version": "1.0.0",
+  "target": "openehr-rm-1.1.0",
+  "value_maps": {
+    "slot_status": {
+      "slot available": "free",
+      "booked": "busy",
+      "_default": "busy-unavailable"
+    }
+  },
+  "root": {
+    "slot/slot_id": {
+      "$get": "$.dbid",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "slot/ref_id": {
+      "$get": "$.ref_id",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "slot/start_time": {
+      "$fn": "slot_start",
+      "args": {
+        "time": {
+          "$get": "$.start_time"
+        }
+      },
+      "omit_if_null": true
+    },
+    "slot/end_time": {
+      "$fn": "slot_end",
+      "args": {
+        "time": {
+          "$get": "$.start_time"
+        },
+        "length": {
+          "$get": "$.slot_length"
+        }
+      },
+      "omit_if_null": true
+    },
+    "slot/slot_length_minutes": {
+      "$get": "$.slot_length",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "slot/status": {
+      "$map": "$.status",
+      "table": "slot_status",
+      "lowercase": true,
+      "default": "busy-unavailable"
+    },
+    "slot/reason": {
+      "$get": "$.reason",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "slot/type_description": {
+      "$get": "$.type_description",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "slot/notes": {
+      "$get": "$.notes",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    }
+  }
+}

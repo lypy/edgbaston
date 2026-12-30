@@ -1,0 +1,94 @@
+{
+  "name": "organization",
+  "version": "1.0.0",
+  "target": "fhir-r4b",
+  "value_maps": {},
+  "root": {
+    "resourceType": "Organization",
+    "id": {
+      "$get": "$.id"
+    },
+    "identifier": {
+      "$cond": {
+        "if": {
+          "present": "$.national_code"
+        },
+        "then": {
+          "$concat": [
+            {
+              "system": "https://fhir.nhs.uk/Id/ods-organization-code",
+              "value": {
+                "$get": "$.national_code"
+              }
+            },
+            {
+              "$each": "$.sub_locations",
+              "as": "loc",
+              "template": {
+                "id": {
+                  "$get": "$loc.id",
+                  "omit_if_null": true,
+                  "omit_if_empty": true
+                },
+                "system": "https://fhir.nhs.uk/Id/ods-site-code",
+                "value": {
+                  "$get": "$loc.name",
+                  "omit_if_null": true,
+                  "omit_if_empty": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "active": true,
+    "name": {
+      "$get": "$.name",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "telecom": {
+      "$cond": {
+        "if": {
+          "present": "$.telephone_1"
+        },
+        "then": [
+          {
+            "system": "phone",
+            "value": {
+              "$get": "$.telephone_1"
+            },
+            "use": "work"
+          }
+        ]
+      }
+    },
+    "address": {
+      "$cond": {
+        "if": {
+          "truthy": "$.has_address"
+        },
+        "then": [
+          {
+            "use": "work",
+            "type": "physical",
+            "line": {
+              "$get": "$.address_lines",
+              "omit_if_empty": true
+            },
+            "city": {
+              "$get": "$.city",
+              "omit_if_null": true,
+              "omit_if_empty": true
+            },
+            "postalCode": {
+              "$get": "$.post_code",
+              "omit_if_null": true
+            }
+          }
+        ]
+      }
+    }
+  }
+}

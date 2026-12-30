@@ -1,0 +1,55 @@
+{
+  "template_id": "edgbaston.gp_healthcare_service.v1",
+  "adl_version": "1.4",
+  "rm_version": "1.1.0",
+  "archetype_id": "openEHR-EHR-COMPOSITION.register.v1",
+  "concept": "GP Healthcare Service",
+  "language": "en",
+  "territory": "GB",
+  "category": {
+    "value": "persistent",
+    "code": "431"
+  },
+  "setting": {
+    "value": "primary medical care",
+    "code": "228"
+  },
+  "entries": [
+    {
+      "rm_type": "ADMIN_ENTRY",
+      "archetype_id": "openEHR-EHR-ADMIN_ENTRY.healthcare_service.v1",
+      "node_id": "at0000",
+      "name": "Healthcare service",
+      "data_archetype_node_id": "at0001",
+      "data_name": "Tree",
+      "fields": [
+        {
+          "path": "healthcare_service/service_id",
+          "node_id": "at0002",
+          "name": "Service ID",
+          "rm_type": "DV_IDENTIFIER",
+          "issuer": "LOCAL"
+        },
+        {
+          "path": "healthcare_service/display",
+          "node_id": "at0003",
+          "name": "Service display name",
+          "rm_type": "DV_TEXT"
+        },
+        {
+          "path": "healthcare_service/description",
+          "node_id": "at0004",
+          "name": "Service description",
+          "rm_type": "DV_TEXT"
+        },
+        {
+          "path": "healthcare_service/bookable",
+          "node_id": "at0005",
+          "name": "Bookable",
+          "rm_type": "DV_BOOLEAN"
+        }
+      ],
+      "clusters": []
+    }
+  ]
+}

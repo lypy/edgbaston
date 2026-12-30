@@ -1,0 +1,16 @@
+[package]
+name = "stub-provider"
+version = "2.0.0"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+async-trait = { workspace = true }
+canonical-model = { path = "../libraries/canonical-model" }
+edgbaston-core = { path = "../edgbaston-core" }
+fhir = { workspace = true }
+fhir-mapper = { path = "../libraries/fhir-mapper" }
+mapping-engine = { path = "../libraries/mapping-engine" }
+openehr-mapper = { path = "../libraries/openehr-mapper" }
+serde = { workspace = true }
+serde_json = { workspace = true }

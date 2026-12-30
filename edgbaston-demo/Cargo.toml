@@ -1,0 +1,13 @@
+[package]
+name = "edgbaston-demo"
+version = "2.0.0"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+async-std = { workspace = true }
+edgbaston-server = { path = "../edgbaston-server" }
+fhir-mapper = { path = "../libraries/fhir-mapper" }
+openehr-mapper = { path = "../libraries/openehr-mapper" }
+stub-provider = { path = "../stub-provider" }
+toml = { workspace = true }

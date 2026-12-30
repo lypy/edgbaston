@@ -1,0 +1,116 @@
+{
+  "name": "appointment",
+  "version": "1.0.0",
+  "target": "openehr-rm-1.1.0",
+  "value_maps": {
+    "appointment_status": {
+      "cancelled": "cancelled",
+      "booked": "booked",
+      "arrived": "arrived",
+      "fulfilled": "fulfilled",
+      "noshow": "noshow",
+      "pending": "pending",
+      "_default": "booked"
+    }
+  },
+  "root": {
+    "appointment/appointment_id": {
+      "$get": "$.id",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "appointment/slot_id": {
+      "$get": "$.slot_id",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "appointment/session_db_id": {
+      "$get": "$.session_db_id",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "appointment/date": {
+      "$fn": "parse_date",
+      "args": {
+        "value": {
+          "$get": "$.date"
+        }
+      },
+      "omit_if_null": true
+    },
+    "appointment/start_time": {
+      "$fn": "local_instant",
+      "args": {
+        "date": {
+          "$get": "$.date"
+        },
+        "time": {
+          "$get": "$.start_time"
+        }
+      },
+      "omit_if_null": true
+    },
+    "appointment/end_time": {
+      "$fn": "local_instant_plus_mins",
+      "args": {
+        "date": {
+          "$get": "$.date"
+        },
+        "time": {
+          "$get": "$.start_time"
+        },
+        "duration": {
+          "$get": "$.duration"
+        }
+      },
+      "omit_if_null": true
+    },
+    "appointment/duration_minutes": {
+      "$get": "$.duration",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "appointment/session_name": {
+      "$get": "$.session_name",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "appointment/reason": {
+      "$get": "$.reason",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "appointment/status": {
+      "$map": "$.status",
+      "table": "appointment_status",
+      "lowercase": true,
+      "default": "booked"
+    },
+    "appointment/slot_type_description": {
+      "$get": "$.slot_type_description",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "appointment/participants": {
+      "$each": "$.participants",
+      "as": "item",
+      "omit_if_empty": true,
+      "filter_non_empty": true,
+      "template": {
+        "$obj": {
+          "reference": {
+            "$get": "$item.reference",
+            "omit_if_null": true,
+            "omit_if_empty": true
+          },
+          "display": {
+            "$get": "$item.display",
+            "omit_if_null": true,
+            "omit_if_empty": true
+          }
+        },
+        "omit_if_empty": true
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "name": "organization",
+  "version": "1.0.0",
+  "target": "openehr-rm-1.1.0",
+  "value_maps": {},
+  "root": {
+    "organization/organization_id": {
+      "$get": "$.id",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "organization/name": {
+      "$get": "$.name",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "organization/national_code": {
+      "$get": "$.national_code",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "organization/telephone": {
+      "$get": "$.telephone_1",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "organization/post_code": {
+      "$get": "$.post_code",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "organization/city": {
+      "$get": "$.city",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "organization/has_address": {
+      "$get": "$.has_address"
+    },
+    "organization/address_lines": {
+      "$each": "$.address_lines",
+      "as": "item",
+      "omit_if_empty": true,
+      "filter_non_empty": true,
+      "template": {
+        "$obj": {
+          "line": {
+            "$get": "$item",
+            "omit_if_null": true,
+            "omit_if_empty": true
+          }
+        },
+        "omit_if_empty": true
+      }
+    },
+    "organization/sub_locations": {
+      "$each": "$.sub_locations",
+      "as": "item",
+      "omit_if_empty": true,
+      "filter_non_empty": true,
+      "template": {
+        "$obj": {
+          "id": {
+            "$get": "$item.id",
+            "omit_if_null": true,
+            "omit_if_empty": true
+          },
+          "name": {
+            "$get": "$item.name",
+            "omit_if_null": true,
+            "omit_if_empty": true
+          }
+        },
+        "omit_if_empty": true
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "template_id": "edgbaston.gp_practitioner.v1",
+  "adl_version": "1.4",
+  "rm_version": "1.1.0",
+  "archetype_id": "openEHR-EHR-COMPOSITION.register.v1",
+  "concept": "GP Practitioner",
+  "language": "en",
+  "territory": "GB",
+  "category": {
+    "value": "persistent",
+    "code": "431"
+  },
+  "setting": {
+    "value": "primary medical care",
+    "code": "228"
+  },
+  "entries": [
+    {
+      "rm_type": "ADMIN_ENTRY",
+      "archetype_id": "openEHR-EHR-ADMIN_ENTRY.practitioner.v1",
+      "node_id": "at0000",
+      "name": "Practitioner",
+      "data_archetype_node_id": "at0001",
+      "data_name": "Tree",
+      "fields": [
+        {
+          "path": "practitioner/practitioner_id",
+          "node_id": "at0002",
+          "name": "Practitioner ID",
+          "rm_type": "DV_IDENTIFIER",
+          "issuer": "LOCAL"
+        },
+        {
+          "path": "practitioner/family_name",
+          "node_id": "at0003",
+          "name": "Family name",
+          "rm_type": "DV_TEXT"
+        },
+        {
+          "path": "practitioner/first_names",
+          "node_id": "at0004",
+          "name": "First names",
+          "rm_type": "DV_TEXT"
+        },
+        {
+          "path": "practitioner/title",
+          "node_id": "at0005",
+          "name": "Title",
+          "rm_type": "DV_TEXT"
+        },
+        {
+          "path": "practitioner/full_name",
+          "node_id": "at0006",
+          "name": "Full name",
+          "rm_type": "DV_TEXT"
+        },
+        {
+          "path": "practitioner/national_code",
+          "node_id": "at0007",
+          "name": "SDS user ID",
+          "rm_type": "DV_IDENTIFIER",
+          "issuer": "SDS"
+        }
+      ],
+      "clusters": []
+    }
+  ]
+}

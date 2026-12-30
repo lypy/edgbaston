@@ -1,0 +1,42 @@
+{
+  "name": "practitioner",
+  "version": "1.0.0",
+  "target": "openehr-rm-1.1.0",
+  "value_maps": {},
+  "root": {
+    "practitioner/practitioner_id": {
+      "$get": "$.id",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "practitioner/family_name": {
+      "$get": "$.family_name",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "practitioner/first_names": {
+      "$get": "$.first_names",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "practitioner/title": {
+      "$get": "$.title",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    },
+    "practitioner/full_name": {
+      "$join": [
+        "$.title",
+        "$.first_names",
+        "$.family_name"
+      ],
+      "sep": " ",
+      "omit_if_empty": true
+    },
+    "practitioner/national_code": {
+      "$get": "$.national_code",
+      "omit_if_null": true,
+      "omit_if_empty": true
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "template_id": "edgbaston.gp_schedule.v1",
+  "adl_version": "1.4",
+  "rm_version": "1.1.0",
+  "archetype_id": "openEHR-EHR-COMPOSITION.encounter.v1",
+  "concept": "GP Schedule Session",
+  "language": "en",
+  "territory": "GB",
+  "category": {
+    "value": "event",
+    "code": "433"
+  },
+  "setting": {
+    "value": "primary medical care",
+    "code": "228"
+  },
+  "entries": [
+    {
+      "rm_type": "ADMIN_ENTRY",
+      "archetype_id": "openEHR-EHR-ADMIN_ENTRY.schedule_session.v1",
+      "node_id": "at0000",
+      "name": "Schedule session",
+      "data_archetype_node_id": "at0001",
+      "data_name": "Tree",
+      "fields": [
+        {
+          "path": "schedule/schedule_id",
+          "node_id": "at0002",
+          "name": "Schedule ID",
+          "rm_type": "DV_IDENTIFIER",
+          "issuer": "LOCAL"
+        },
+        {
+          "path": "schedule/name",
+          "node_id": "at0003",
+          "name": "Session name",
+          "rm_type": "DV_TEXT"
+        },
+        {
+          "path": "schedule/date",
+          "node_id": "at0004",
+          "name": "Session date",
+          "rm_type": "DV_DATE_TIME"
+        },
+        {
+          "path": "schedule/start_time",
+          "node_id": "at0005",
+          "name": "Session start time",
+          "rm_type": "DV_DATE_TIME"
+        },
+        {
+          "path": "schedule/end_time",
+          "node_id": "at0006",
+          "name": "Session end time",
+          "rm_type": "DV_DATE_TIME"
+        },
+        {
+          "path": "schedule/site_id",
+          "node_id": "at0007",
+          "name": "Site ID",
+          "rm_type": "DV_IDENTIFIER",
+          "issuer": "LOCAL"
+        },
+        {
+          "path": "schedule/slot_length_minutes",
+          "node_id": "at0008",
+          "name": "Slot length minutes",
+          "rm_type": "DV_COUNT"
+        }
+      ],
+      "clusters": [
+        {
+          "path": "schedule/holders",
+          "node_id": "at0009",
+          "name": "Session holders",
+          "archetype_node_id": "openEHR-EHR-CLUSTER.person_name.v1",
+          "fields": [
+            {
+              "path": "id",
+              "node_id": "at0010",
+              "name": "Holder ID",
+              "rm_type": "DV_IDENTIFIER",
+              "issuer": "LOCAL"
+            },
+            {
+              "path": "display",
+              "node_id": "at0011",
+              "name": "Holder display name",
+              "rm_type": "DV_TEXT"
+            }
+          ]
+        },
+        {
+          "path": "schedule/slot_types",
+          "node_id": "at0012",
+          "name": "Slot types",
+          "archetype_node_id": "openEHR-EHR-CLUSTER.slot_type_summary.v1",
+          "fields": [
+            {
+              "path": "type_id",
+              "node_id": "at0013",
+              "name": "Slot type ID",
+              "rm_type": "DV_IDENTIFIER",
+              "issuer": "LOCAL"
+            },
+            {
+              "path": "description",
+              "node_id": "at0014",
+              "name": "Description",
+              "rm_type": "DV_TEXT"
+            },
+            {
+              "path": "total",
+              "node_id": "at0015",
+              "name": "Total slots",
+              "rm_type": "DV_COUNT"
+            },
+            {
+              "path": "booked",
+              "node_id": "at0016",
+              "name": "Booked slots",
+              "rm_type": "DV_COUNT"
+            },
+            {
+              "path": "blocked",
+              "node_id": "at0017",
+              "name": "Blocked slots",
+              "rm_type": "DV_COUNT"
+            },
+            {
+              "path": "embargoed",
+              "node_id": "at0018",
+              "name": "Embargoed slots",
+              "rm_type": "DV_COUNT"
+            },
+            {
+              "path": "available",
+              "node_id": "at0019",
+              "name": "Available slots",
+              "rm_type": "DV_COUNT"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

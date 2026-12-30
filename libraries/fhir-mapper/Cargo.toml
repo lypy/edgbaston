@@ -1,0 +1,13 @@
+[package]
+name = "fhir-mapper"
+version = "2.0.0"
+edition = "2024"
+
+[dependencies]
+canonical-model = { path = "../canonical-model" }
+mapping-engine = { path = "../mapping-engine" }
+fhir = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+chrono = { workspace = true }

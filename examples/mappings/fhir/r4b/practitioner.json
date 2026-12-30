@@ -1,0 +1,54 @@
+{
+  "name": "practitioner",
+  "version": "1.0.0",
+  "target": "fhir-r4b",
+  "value_maps": {},
+  "root": {
+    "resourceType": "Practitioner",
+    "id": {
+      "$get": "$.id"
+    },
+    "identifier": {
+      "$cond": {
+        "if": {
+          "present": "$.national_code"
+        },
+        "then": [
+          {
+            "system": "https://fhir.nhs.uk/Id/sds-user-id",
+            "value": {
+              "$get": "$.national_code"
+            }
+          }
+        ]
+      }
+    },
+    "name": [
+      {
+        "use": "usual",
+        "family": {
+          "$get": "$.family_name",
+          "omit_if_null": true
+        },
+        "given": {
+          "$concat": [
+            {
+              "$get": "$.first_names",
+              "omit_if_null": true
+            }
+          ],
+          "omit_if_empty": true
+        },
+        "prefix": {
+          "$concat": [
+            {
+              "$get": "$.title",
+              "omit_if_null": true
+            }
+          ],
+          "omit_if_empty": true
+        }
+      }
+    ]
+  }
+}

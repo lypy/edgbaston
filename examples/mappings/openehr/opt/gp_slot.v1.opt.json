@@ -1,0 +1,92 @@
+{
+  "template_id": "edgbaston.gp_slot.v1",
+  "adl_version": "1.4",
+  "rm_version": "1.1.0",
+  "archetype_id": "openEHR-EHR-COMPOSITION.encounter.v1",
+  "concept": "GP Appointment Slot",
+  "language": "en",
+  "territory": "GB",
+  "category": {
+    "value": "event",
+    "code": "433"
+  },
+  "setting": {
+    "value": "primary medical care",
+    "code": "228"
+  },
+  "entries": [
+    {
+      "rm_type": "ADMIN_ENTRY",
+      "archetype_id": "openEHR-EHR-ADMIN_ENTRY.appointment_slot.v1",
+      "node_id": "at0000",
+      "name": "Appointment slot",
+      "data_archetype_node_id": "at0001",
+      "data_name": "Tree",
+      "fields": [
+        {
+          "path": "slot/slot_id",
+          "node_id": "at0002",
+          "name": "Slot ID",
+          "rm_type": "DV_IDENTIFIER",
+          "issuer": "LOCAL"
+        },
+        {
+          "path": "slot/ref_id",
+          "node_id": "at0003",
+          "name": "Reference ID",
+          "rm_type": "DV_IDENTIFIER",
+          "issuer": "LOCAL"
+        },
+        {
+          "path": "slot/start_time",
+          "node_id": "at0004",
+          "name": "Start time",
+          "rm_type": "DV_DATE_TIME"
+        },
+        {
+          "path": "slot/end_time",
+          "node_id": "at0005",
+          "name": "End time",
+          "rm_type": "DV_DATE_TIME"
+        },
+        {
+          "path": "slot/slot_length_minutes",
+          "node_id": "at0006",
+          "name": "Slot length minutes",
+          "rm_type": "DV_COUNT"
+        },
+        {
+          "path": "slot/status",
+          "node_id": "at0007",
+          "name": "Slot status",
+          "rm_type": "DV_CODED_TEXT",
+          "terminology": "http://hl7.org/fhir/slotstatus",
+          "codes": {
+            "free": "Free",
+            "busy": "Busy",
+            "busy-unavailable": "Busy (Unavailable)"
+          }
+        },
+        {
+          "path": "slot/reason",
+          "node_id": "at0008",
+          "name": "Reason",
+          "rm_type": "DV_TEXT"
+        },
+        {
+          "path": "slot/type_description",
+          "node_id": "at0009",
+          "name": "Slot type description",
+          "rm_type": "DV_TEXT"
+        },
+        {
+          "path": "slot/notes",
+          "node_id": "at0010",
+          "name": "Notes",
+          "rm_type": "DV_TEXT"
+        }
+      ],
+      "clusters": []
+    }
+  ]
+}
